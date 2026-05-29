@@ -1,10 +1,15 @@
-# Web Scraping Assignment
-# 🌐 Web Scraping Assignment
+# Web Scraping Utility
+
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Node.js](https://img.shields.io/badge/Node.js-14%2B-brightgreen)](https://nodejs.org/)
 [![npm](https://img.shields.io/badge/npm-%3E%3D6.14-blue)](https://www.npmjs.com/)
+
+A modern JavaScript utility for fetching, parsing, and exporting data from web pages — built for the **khushalkks/web_scraping** assignment.
+
+---
+
 ## Table of Contents
-- [Overview](#overview)
+
 - [Features](#features)
 - [Prerequisites](#prerequisites)
 - [Installation](#installation)
@@ -14,47 +19,42 @@
 - [Contributing](#contributing)
 - [License](#license)
 - [Contact](#contact)
-## Overview
-This repository contains a web scraping project designed for the **khushalkks/web_scraping** assignment. The purpose of this project is to demonstrate techniques for extracting data from web pages using modern JavaScript tools.
-This repository contains a **web scraping** utility created for the **khushalkks/web_scraping** assignment. It demonstrates modern JavaScript techniques to fetch, parse, and export data from arbitrary web pages.
+
+---
+
 ## Features
-- Fetch HTML content using `fetch` API.
-- Parse DOM with `cheerio` (Node.js) or native DOM methods.
-- Export scraped data to CSV/JSON.
-- Configurable URL list and selectors.
-- Error handling and rate limiting.
-- ✅ **Fetch HTML** using the native `fetch` API (or `node-fetch` for older Node versions).
-- ✅ **Parse DOM** with `cheerio` (jQuery‑like selectors) or vanilla DOM methods.
-- ✅ **Export** scraped data to **CSV** and **JSON** formats.
-- ✅ **Configurable** URL list and CSS selectors via a simple `config.js` file.
-- ✅ **Rate limiting** and **robust error handling** to avoid bans.
-- ✅ **Modular** design – easy to extend with new parsers or output formats.
-## Setup
+
+- **Fetch HTML** using the native `fetch` API (or `node-fetch` for older Node versions)
+- **Parse DOM** with `cheerio` (jQuery-like selectors) or vanilla DOM methods
+- **Export** scraped data to **CSV** and **JSON** formats
+- **Configurable** URL list and CSS selectors via a simple `config.js` file
+- **Rate limiting** and robust error handling to avoid bans
+- **Modular** design — easy to extend with new parsers or output formats
+
+---
+
 ## Prerequisites
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/khushalkks/web_scraping.git
-   cd web_scraping
-   ```
-2. **Install dependencies**
-   ```bash
-   npm install
-   ```
-3. **Configure**
-   - Edit `config.js` to add target URLs and CSS selectors.
-- **Node.js** v14 or higher
-- **npm** v6.14 or higher
+
+- [Node.js](https://nodejs.org/) v14 or higher
+- [npm](https://www.npmjs.com/) v6.14 or higher
 - Internet access for fetching target pages
+
+---
+
 ## Installation
+
 ```bash
-# Clone the repository
 git clone https://github.com/khushalkks/web_scraping.git
 cd web_scraping
-# Install dependencies
 npm install
 ```
+
+---
+
 ## Configuration
-Edit `config.js` to define the pages you want to scrape and the selectors for the data you need. Example structure:
+
+Edit `config.js` to define target pages and the CSS selectors for the data you need:
+
 ```js
 module.exports = {
   targets: [
@@ -66,38 +66,55 @@ module.exports = {
         date: ".publish-date",
       },
     },
-    // Add more target objects as needed
+    // Add more targets as needed
   ],
   outputDir: "output",
-  rateLimitMs: 2000, // wait 2 seconds between requests
+  rateLimitMs: 2000, // Delay between requests (ms)
 };
 ```
+
+---
+
 ## Usage
-Run the scraper with:
-Run the scraper with the following command:
+
 ```bash
 npm run scrape
 ```
-The output will be saved to the `output/` directory.
-The results will be written to the `output/` directory as `results.json` and `results.csv`.
+
+Results are written to the `output/` directory as `results.json` and `results.csv`.
+
+---
+
 ## Testing
-A minimal test suite is provided using **Jest**. To run the tests:
+
+A minimal test suite is provided using [Jest](https://jestjs.io/). Network requests are mocked — no external calls are made during tests.
+
 ```bash
 npm test
 ```
-> **Note:** Tests mock network requests; no external calls are made.
-## Contributing
-Contributions are welcome! Please follow these steps:
-1. Fork the repository.
-2. Create a feature branch (`git checkout -b feature/your-feature`).
-3. Commit your changes with clear messages.
-4. Open a Pull Request with a description of your changes.
-5. Ensure all tests pass and linting passes (`npm run lint`).
-## License
-MIT License – see the [LICENSE](LICENSE) file for details.
-This project is licensed under the **MIT License** – see the [LICENSE](LICENSE) file for details.
-## Contact
-- **Author:** Khushal K.
-- **GitHub:** [khushalkks](https://github.com/khushalkks)
-- **Email:** khushal@example.com
+
 ---
+
+## Contributing
+
+Contributions are welcome! To get started:
+
+1. Fork the repository
+2. Create a feature branch: `git checkout -b feature/your-feature`
+3. Commit your changes with clear messages
+4. Open a Pull Request describing your changes
+5. Ensure all tests pass and linting is clean: `npm run lint`
+
+---
+
+## License
+
+This project is licensed under the **MIT License** — see the [LICENSE](LICENSE) file for details.
+
+---
+
+## Contact
+
+**Author:** Khushal K.  
+**GitHub:** [@khushalkks](https://github.com/khushalkks)  
+**Email:** khushal@example.com
